@@ -11,12 +11,12 @@ using `arbitre` as its entry. While Renovate updates `additional_dependencies` i
 a `local` hook, Dependabot does not currently update anything in a `local` hook.
 
 This repository solves the Dependabot limitation by providing a minimal hook that
-invokes `arbitre` without `additional_dependencies` - you have to provide that
-when you reference this repository (or better, your own fork of it) in your
-`.pre-commit-config.yaml`. That way, when `arbitre` has a new release, Dependabot
-or Renovate only need to update the `additional_dependencies` version in your own
-repository. (Renovate users don't need this repository, but it saves copying and
-pasting some of the boilerplate you would need for a `local` hook.)
+invokes `arbitre` without `additional_dependencies` - unless arbitre is already
+installed, you have to provide that when you reference this repository (or better,
+your own fork of it) in your `.pre-commit-config.yaml`. That way, when `arbitre`
+has a new release, Dependabot or Renovate only need to update the version in your
+own repository. (Renovate users don't need this repository, but it saves copying
+and pasting some of the boilerplate you would need for a `local` hook.)
 
 Here's what this looks like in your `.pre-commit-config.yaml` configuration:
 ```yaml
@@ -25,8 +25,11 @@ repos:
     rev: v0.1.0 # Prefer a frozen commit SHA, especially if you don't fork this
     hooks:
       - id: arbitre
-        additional_dependencies: ["arbitre==3.2.0"]
-        language: python # For Renovate only, Dependabot gets it from this repo
+        additional_dependencies:
+          - 'arbitre==3.2.0' # required unless `arbitre` is pre-installed
+          - 'shellcheck-py==0.12.0.1' # without this, a limited fast parse check
+          # - 'pyflakes==4.1.0' # uncomment to check Python run steps
+        language: python # only for Renovate; Dependabot uses base repo language
 ```
 
 The `.pre-commit-hooks.yaml` file in this repo provides all the boilerplate you
