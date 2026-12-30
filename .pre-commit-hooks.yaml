@@ -1,0 +1,10 @@
+---
+- id: arbitre
+  name: arbitre
+  description: Lint GitHub Actions workflow files with arbitre
+  entry: arbitre
+  language: python
+  # `additional_dependencies: [arbitre=3.X]` NOT specified - set in YOUR hook
+  # For full shellcheck add `shellcheck-py`, for Python run steps add `pyflakes`
+  files: ^(\.github/workflows/|\.github/dependabot\.ya?ml$|(.*/)?action\.ya?ml$)
+  exclude_types: [binary, directory]
