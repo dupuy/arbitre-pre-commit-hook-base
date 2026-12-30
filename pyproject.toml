@@ -1,0 +1,6 @@
+[project]
+name = "arbitre-pre-commit-hook-base"
+version = "0.1.0"
+
+[tool.setuptools]
+py-modules = []
